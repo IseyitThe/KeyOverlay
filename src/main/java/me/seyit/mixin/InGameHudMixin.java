@@ -2,7 +2,6 @@ package me.seyit.mixin;
 
 import me.seyit.config.KeyOverlayConfig;
 import me.seyit.config.KeyOverlayManager;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -26,7 +25,7 @@ public class InGameHudMixin {
     private static final int HOTBAR_HEIGHT = 22;
     
     @Inject(method = "extractItemHotbar", at = @At("TAIL"))
-    private void renderKeybindOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void renderKeybindOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (this.minecraft.player == null) return;
         
         KeyOverlayConfig config = KeyOverlayManager.getConfig();
